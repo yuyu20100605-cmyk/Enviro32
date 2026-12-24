@@ -1,0 +1,189 @@
+/* 基本設定 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    background-color: #f3f5ef;
+    color: #234c39;
+}
+
+/* 網站標題 */
+header {
+    background-color: #234c39;
+    color: white;
+    padding: 25px 32px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #dce9df;
+}
+
+/* 主要內容 */
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+main h2 {
+    font-size: 26px;
+    margin-bottom: 24px;
+}
+
+/* 儀表板排版 */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* 數據卡片 */
+.card {
+    background-color: white;
+    border-radius: px;
+    padding: 28px;
+    box-shadow: 0 4px 16px rgba(35, 76, 57, 0.07);
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #748477;
+}
+
+.card p {
+    font-size: 38px;
+    font-weight: bold;
+    margin: 20px 0 0;
+}
+
+/* 溫度數值 */
+#temperature {
+    color: #c47c48;
+}
+
+/* 濕度數值 */
+#humidity {
+    color: #528fae;
+}
+
+/* 環境狀態 */
+#status {
+    color: #38845b;
+    font-size: 26px;
+}
+
+/* 手機版響應式排版 */
+@media (max-width: 700px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        margin-top: 24px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+}
+
+/* 功能面板 */
+.panel {
+    background-color: white;
+    border-radius: 18px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+/* 輸入欄位 */
+label {
+    display: block;
+    margin: 16px 0 8px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #38845b;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd6ce;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* 按鈕 */
+button {
+    background-color: #234c39;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background-color: #38845b;
+}
+
+/* RGB LED */
+#rgb-strip {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 5px;
+}
+
+.led {
+    height: 28px;
+    background-color: #38845b;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+/* 設定訊息 */
+#settingsMessage {
+    font-size: 14px;
+    color: #38845b;
+}
+
+/* 歷史圖表區域 */
+.chart-container {
+    padding: 20px 0;
+    margin-bottom: 16px;
+}
+
+.chart-container h3 {
+    font-size: 18px;
+    color: #234c39;
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}
+
+@media (max-width: 700px) {
+    .chart-wrapper {
+        height: 220px;
+    }
+}

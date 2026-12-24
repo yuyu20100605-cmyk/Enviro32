@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Enviro32 智慧環境監測</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Enviro32</h1>
+        <p>智慧環境監測系統</p>
+    </header>
+
+    <main>
+
+        <section class="panel">
+
+            <h2>MQTT 連線設定</h2>
+
+            <p id="mqttStatus">尚未連線</p>
+
+            <button id="connectMQTT">連線 MQTT</button>
+
+            <button id="disconnectMQTT">中斷連線</button>
+
+            <p id="mqttMessage">尚未收到訊息</p>
+
+        </section>
+
+
+        <h2>環境總覽</h2>
+        <p id="dataMode">資料來源：模擬模式</p>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>目前溫度</h3>
+                <p id="temperature">22°C</p>
+            </div>
+
+
+            <div class="card">
+                <h3>目前濕度</h3>
+                <p id="humidity">20%</p>
+            </div>
+
+            <div class="card">
+                <h3>環境狀態</h3>
+                <p id="status">環境正常</p>
+            </div>
+        </section> <!-- 補上這一行 -->
+
+
+
+        <section class="panel">
+
+            <h2>RGB LED 環境警示</h2>
+
+            <div id="rgb-strip"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>模擬感測器</h2>
+
+            <label for="tempSlider">模擬溫度</label>
+            <input type="range" id="tempSlider" min="0" max="50" value="22">
+
+            <label for="humiSlider">模擬濕度</label>
+            <input type="range" id="humiSlider" min="0" max="100" value="20">
+
+        </section>
+
+        <section class="panel">
+
+            <h2>警示門檻設定</h2>
+
+            <label for="tempLimit">溫度門檻 (°C)</label>
+            <input type="number" id="tempLimit" min="0" max="50" value="30">
+
+            <label for="humiLimit">濕度門檻 (%)</label>
+            <input type="number" id="humiLimit" min="0" max="100" value="75">
+
+            <button id="applySettings">套用設定</button>
+
+            <p id="settingsMessage"></p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>歷史趨勢</h2>
+
+            <div class="chart-container">
+
+                <h3>溫度變化 (°C)</h3>
+
+                <div class="chart-wrapper">
+                    <canvas id="tempChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="chart-container">
+
+                <h3>濕度變化 (%)</h3>
+
+                <div class="chart-wrapper">
+                    <canvas id="humiChart"></canvas>
+                </div>
+
+            </div>
+
+            <button id="clearHistory">清除歷史紀錄</button>
+
+        </section>
+
+
+
+    </main>
+
+    <script defer src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <script defer src="script.js"></script>
+
+</body>
+
+</html>
